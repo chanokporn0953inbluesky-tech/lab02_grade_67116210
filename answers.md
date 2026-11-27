@@ -1,67 +1,38 @@
 # Lab L2 · answers.md (TH)
 
-ชื่อ-สกุล: 
-รหัสนักศึกษา: 
-ลิงก์ repo: 
+ชื่อ-สกุล: ชนกพร เจริญศิลป์
+รหัสนักศึกษา: 67116210
+ลิงก์ repo: https://github.com/chanokporn0953inbluesky-tech/lab02_grade_67116210
 
 ## Q1 · ลำดับเงื่อนไข
-ทำไม if ใน `gradeFor()` ต้องเรียงจาก A ลงมา? ถ้าย้าย `if (score >= 50) return 'D';` ขึ้นเป็นบรรทัดแรก `gradeFor(85)` จะได้อะไร? และทำไมคะแนน 101 ต้อง throw แทนการคืน F?
-
+* **ทำไม if ใน `gradeFor()` ต้องเรียงจาก A ลงมา:** เพราะโปรแกรมทำงานตรวจสอบเงื่อนไขแบบ `if` ทีละบรรทัดจากบนลงล่าง และจะหยุดทำงานทันทีพร้อมคืนค่า (`return`) เมื่อเจอเงื่อนไขแรกที่เป็นจริง การเรียงจากเกณฑ์คะแนนสูงสุด (80) ลงมาหาเกณฑ์ต่ำสุด (50) จึงทำให้คะแนนสูงถูกคัดกรองเข้าสู่เกรดที่ถูกต้องก่อนตกไปยังเกณฑ์ที่ต่ำกว่า
+* **ถ้าย้าย `if (score >= 50) return 'D';` ขึ้นเป็นบรรทัดแรก `gradeFor(85)` จะได้อะไร:** จะคืนค่าเป็น `'D'` ทันที เพราะ 85 มากกว่าหรือเท่ากับ 50 (`85 >= 50` เป็นจริง) ทำให้ฟังก์ชันจบการทำงานก่อนที่จะลงไปตรวจสอบเงื่อนไขของเกรด A
+* **ทำไมคะแนน 101 ต้อง throw แทนการคืน F:** เพราะช่วงคะแนนที่ถูกต้องตามเกณฑ์การประเมินคือ 0–100 คะแนน คะแนน 101 ถือเป็นข้อมูลที่ผิดพลาด (Invalid input) ไม่ใช่การสอบตก การสั่ง `throw RangeError` จึงเป็นการแจ้งเตือนข้อผิดพลาดของข้อมูลอย่างชัดเจน แทนที่จะปกปิดความผิดพลาดด้วยการให้เกรด F ซึ่งจะทำให้การคำนวณเกรดและค่าเฉลี่ยผิดเพี้ยนไป
 
 ## Q2 · null safety
-ทำไม `nickname` เป็น `String?` แต่ `name` เป็น `String`? `nickname ?? name` ให้ค่าอะไรกับนักศึกษาแต่ละคนในแอปของคุณ?
-
+* **ทำไม `nickname` เป็น `String?` แต่ `name` เป็น `String`:** เพราะนักศึกษาทุกคนต้องมีชื่อจริงเสมอ (`name` ห้ามเป็นค่าว่าง จึงเป็น non-nullable `String`) ในขณะที่ชื่อเล่น (`nickname`) เป็นข้อมูลทางเลือกที่นักศึกษาบางคนอาจไม่มีหรือไม่ได้ระบุไว้ จึงต้องประกาศเป็น nullable `String?` เพื่อให้ระบบรองรับค่า `null` ได้อย่างปลอดภัย
+* **`nickname ?? name` ให้ค่าอะไรกับนักศึกษาแต่ละคนในแอปของคุณ:** ตัวดำเนินการ `??` (null-coalescing) จะคืนค่าทางซ้ายหากไม่เป็น `null` แต่หากเป็น `null` จะคืนค่าทางขวาแทน ซึ่งให้ผลลัพธ์กับนักศึกษาทั้ง 3 คนดังนี้:
+  1. `Nok Srisuk` (`nickname` เป็น `null`) $\rightarrow$ ได้ค่า **`"Nok Srisuk"`**
+  2. `Somchai Jaidee` (`nickname` คือ `"Chai"`) $\rightarrow$ ได้ค่า **`"Chai"`**
+  3. `Supitcha Wongsawat-Rattanaporn Na Ayutthaya` (`nickname` เป็น `null`) $\rightarrow$ ได้ค่า **`"Supitcha Wongsawat-Rattanaporn Na Ayutthaya"`**
 
 ## Q3 · Layout
-ตอนลบ `Expanded` รอบชื่อ คุณเห็นอะไร (คัดลอกข้อความ error) และเพราะอะไร? `LayoutBuilder` ใช้ค่าอะไรเลือก Row หรือ Column และทำไมดีกว่ากำหนดความกว้างตายตัว?
-
+* **ตอนลบ `Expanded` รอบชื่อ คุณเห็นอะไร (คัดลอกข้อความ error) และเพราะอะไร:**
+  * **ข้อความ Error:** `A RenderFlex overflowed by 125 pixels on the right.` (และปรากฏแถบเตือนลายทางสีเหลือง-ดำบริเวณขอบขวาของการ์ดใบที่ 3)
+  * **สาเหตุ:** เพราะ `Row` ไม่ได้จำกัดความกว้างสูงสุดให้แก่ลูก (`Column` ที่เก็บข้อความชื่อ) ทำให้ `Text` ของชื่อที่ยาวมาก (`Supitcha Wongsawat-Rattanaporn Na Ayutthaya`) พยายามขยายความกว้างออกทางขวาในบรรทัดเดียวจนทะลุขอบหน้าจอ เมื่อใส่ `Expanded` ครอบไว้จึงเป็นการบังคับให้ `Column` ใช้พื้นที่เฉพาะส่วนที่เหลืออยู่ใน `Row` และตัดข้อความขึ้นบรรทัดใหม่ได้
+* **`LayoutBuilder` ใช้ค่าอะไรเลือก Row หรือ Column และทำไมดีกว่ากำหนดความกว้างตายตัว:** `LayoutBuilder` ใช้ค่าความกว้างสูงสุดของพื้นที่ที่ได้รับจริงจาก `BoxConstraints` (`box.maxWidth`) มาเปรียบเทียบกับจุดตัด (`breakpoint = 600`) ซึ่งดีกว่าการกำหนดความกว้างตายตัวเพราะแอปสามารถปรับโครงสร้างการจัดวาง (Responsive) ให้เหมาะสมกับขนาดหน้าจอและการหมุนจอ (แนวตั้ง/แนวนอน) ของอุปกรณ์ที่หลากหลายได้อัตโนมัติ
 
 ## ตารางทดสอบ
 
 | ประเภท | input หรือการกระทำ | ผลที่คาดหวัง | ผลจริง |
 |---|---|---|---|
-| Normal | score ของ Nok = 85 (ค่าเดิม) | วงกลมแสดง A |  |
-| Boundary | แก้เป็น 80 แล้วกด r | A |  |
-| Boundary | แก้เป็น 79.9 แล้วกด r | B+ |  |
-| Boundary | แก้เป็น 49.9 แล้วกด r | F |  |
-| Failure | แก้เป็น 101 แล้วกด r | จอแดง RangeError (แล้วแก้กลับเป็น 85) |  |
-| Layout | หมุนจอเป็นแนวนอน | การ์ด 3 ใบในแถวเดียว ชื่อยาวขึ้นบรรทัดใหม่ ไม่มีแถบเหลืองดำ |  |
-| Automated | `flutter test` | “All tests passed!” |  |
+| Normal | score ของ Nok = 85 (ค่าเดิม) | วงกลมแสดง A | วงกลมแสดง A และชื่อ Nok Srisuk ถูกต้อง |
+| Boundary | แก้เป็น 80 แล้วกด r | A | วงกลมแสดง A ถูกต้อง |
+| Boundary | แก้เป็น 79.9 แล้วกด r | B+ | วงกลมแสดง B+ ถูกต้อง |
+| Boundary | แก้เป็น 49.9 แล้วกด r | F | วงกลมแสดง F ถูกต้อง |
+| Failure | แก้เป็น 101 แล้วกด r | จอแดง RangeError (แล้วแก้กลับเป็น 85) | แสดงหน้าจอแดงพร้อมข้อความ RangeError และเมื่อแก้กลับเป็น 85 แอปกลับมาทำงานปกติ |
+| Layout | หมุนจอเป็นแนวนอน | การ์ด 3 ใบในแถวเดียว ชื่อยาวขึ้นบรรทัดใหม่ ไม่มีแถบเหลืองดำ | การ์ดทั้ง 3 ใบเรียงในแถวเดียว ชื่อยาวของ Supitcha ตัดขึ้นบรรทัดใหม่สวยงาม ไม่มีแถบเหลืองดำ |
+| Automated | `flutter test` | “All tests passed!” | ผ่านครบทั้งหมด 12 tests (`+12: All tests passed!`) |
 
 ## การใช้ AI
-(ใช้ AI ไหม ตัวไหน ใช้ทำอะไร · ไม่ใช้ เขียนว่า “ไม่ใช้”)
-
----
-
-# Lab L2 · answers.md (EN)
-
-Name: 
-Student ID: 
-Repo link: 
-
-## Q1 · Order of checks
-Why must the ifs in `gradeFor()` go from A down? If `if (score >= 50) return 'D';` were the first check, what would `gradeFor(85)` return? And why does 101 throw instead of returning F?
-
-
-## Q2 · null safety
-Why is `nickname` a `String?` but `name` a `String`? What does `nickname ?? name` give for each student in your app?
-
-
-## Q3 · Layout
-When you removed the `Expanded` around the name, what did you see (copy the error text), and why? What value does `LayoutBuilder` use to pick Row or Column, and why is that better than a fixed width?
-
-
-## Test table
-
-| Type | Input or action | Expected | Actual |
-|---|---|---|---|
-| Normal | Nok’s score = 85 (as given) | the circle shows A |  |
-| Boundary | change it to 80, press r | A |  |
-| Boundary | change it to 79.9, press r | B+ |  |
-| Boundary | change it to 49.9, press r | F |  |
-| Failure | change it to 101, press r | red screen, RangeError (then set it back to 85) |  |
-| Layout | rotate to landscape | 3 cards in one row, the long name wraps, no stripes |  |
-| Automated | `flutter test` | “All tests passed!” |  |
-
-## AI use
-(Did you use AI? Which tool, and for what? If not, write “none”.)
+ใช้ Gemini ช่วยอธิบายโครงสร้างโค้ด Dart/Flutter, ตรวจสอบข้อผิดพลาดของ Layout และช่วยเรียบเรียงคำอธิบายใน `answers.md` โดยผู้เรียนได้ตรวจสอบ ทดสอบรันโค้ด และตรวจผลลัพธ์ด้วยตนเองทั้งหมดแล้ว
